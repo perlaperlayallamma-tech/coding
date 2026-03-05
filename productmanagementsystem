@@ -1,0 +1,125 @@
+package com.pms.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
+public class Product {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private long id;
+	
+	private String name;
+	private String Description;
+	private String Category;
+	private int price;
+	private int stockQuantity;
+	private boolean inStock;
+	public long getId() {
+		return id;
+	}
+	public void setId(long id) {
+		this.id = id;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public String getDescription() {
+		return Description;
+	}
+	public void setDescription(String description) {
+		Description = description;
+	}
+	public String getCategory() {
+		return Category;
+	}
+	public void setCategory(String category) {
+		Category = category;
+	}
+	public int getPrice() {
+		return price;
+	}
+	public void setPrice(int price) {
+		this.price = price;
+	}
+	public int getStockQuantity() {
+		return stockQuantity;
+	}
+	public void setStockQuantity(int stockQuantity) {
+		this.stockQuantity = stockQuantity;
+	}
+	public boolean isInStock() {
+		return inStock;
+	}
+	public void setInStock(boolean inStock) {
+		this.inStock = inStock;
+	}
+	
+}
+product repo
+package com.pms.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.pms.model.Product;
+
+@Repository
+public interface ProductRepo extends JpaRepository<Product, Long>{
+
+}
+product dao
+package com.pms.dao;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import com.pms.repository.ProductRepo;
+
+@Repository
+public class Dao {
+@Autowired
+ProductRepo repo;
+	
+
+}
+ppplication prprerties
+spring.application.name=pms
+
+spring.datasource.url=jdbc:mysql://localhost:3306/ProductManagementSytem
+spring.datasource.username=root
+spring.datasource.password=Lab@cse
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+product.service
+package com.pms.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.pms.dao.Dao;
+
+@Service
+public class ProductService {
+@Autowired
+Dao dao;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
